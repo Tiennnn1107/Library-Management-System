@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giao dịch Mượn Trả - HUTECH Library</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Library System</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="index.html">Sách</a>
+                <a class="nav-link active" href="borrow.html">Mượn/Trả</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-white">Tạo Phiếu Mượn</div>
+                    <div class="card-body">
+                        <form id="borrowForm">
+
+                            <!-- ✅ Input hidden giữ userId để form gửi được khi disabled -->
+                            <input type="hidden" id="userIdHidden">
+
+                            <div class="mb-3">
+                                <label class="form-label">Người mượn</label>
+                                <!-- ✅ Disabled để không cho sửa, hiển thị tên thay vì ID -->
+                                <input type="text" id="userDisplay" class="form-control" disabled>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">ID Sách</label>
+                                <input type="number" id="bookId" class="form-control" placeholder="Nhập Book ID" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Hạn trả (Due Date)</label>
+                                <input type="date" id="dueDate" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">Xác nhận mượn</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2>Danh sách đang mượn</h2>
+                    <!-- ✅ Sửa tên hàm thành loadBorrows() -->
+                    <button class="btn btn-outline-primary btn-sm" onclick="loadBorrows()">Làm mới</button>
+                </div>
+                <table class="table table-striped shadow-sm">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Người mượn</th>
+                            <th>Tên sách</th>
+                            <th>Ngày mượn</th>
+                            <th>Hạn trả</th>
+                            <th>Trạng thái</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="borrowTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/borrow.js"></script>
+</body>
+</html>
